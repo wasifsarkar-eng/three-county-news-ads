@@ -1,0 +1,44 @@
+/*
+ * Styling for the ad creative itself, as it appears embedded in the live
+ * site (header, footer, sidebar, in-content). Deliberately plain — NOT the
+ * glassmorphism system, which is scoped to the advertiser management UI only.
+ * Only loaded on pages where an ad slot actually rendered.
+ */
+
+.tcn-ad-slot {
+	display: block;
+	max-width: 100%;
+	margin: 0 auto;
+	text-align: center;
+	line-height: 0;
+}
+
+.tcn-ad-slot-label {
+	display: block;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	font-size: 10px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #8a8f98;
+	line-height: 1.4;
+	margin-bottom: 4px;
+	text-align: center;
+}
+
+.tcn-ad-slot-link {
+	display: inline-block;
+	max-width: 100%;
+	outline-offset: 2px;
+}
+
+.tcn-ad-slot-image {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin: 0 auto;
+	border: 0;
+}
+
+@media (max-width: 480px) {
+	.tcn-ad-slot-image { width: 100%; }
+}

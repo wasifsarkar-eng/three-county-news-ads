@@ -1,0 +1,359 @@
+/*
+ * Three County News — Advertiser Platform front-end design system.
+ * Scoped entirely under .tcn-app so it can never leak into (or be leaked
+ * into by) the active theme. Enqueued only on pages carrying a tcn shortcode.
+ */
+
+.tcn-app {
+	--tcn-bg-1: #0A0F16;
+	--tcn-blob-coral: rgba(240, 101, 74, 0.55);
+	--tcn-blob-teal: rgba(34, 193, 184, 0.42);
+	--tcn-blob-amber: rgba(245, 162, 76, 0.32);
+
+	--tcn-glass-bg: rgba(255, 255, 255, 0.14);
+	--tcn-glass-bg-strong: rgba(255, 255, 255, 0.20);
+	--tcn-glass-border: rgba(255, 255, 255, 0.32);
+	--tcn-glass-border-strong: rgba(255, 255, 255, 0.5);
+	--tcn-blur: 20px;
+
+	--tcn-text: #F6F8F9;
+	--tcn-text-soft: rgba(246, 248, 249, 0.72);
+	--tcn-text-faint: rgba(246, 248, 249, 0.5);
+
+	--tcn-accent-1: #F0654A;
+	--tcn-accent-2: #F5A24C;
+	--tcn-accent-grad: linear-gradient(90deg, var(--tcn-accent-1), var(--tcn-accent-2));
+
+	--tcn-ok: #35D0A0;
+	--tcn-warn: #F5C244;
+	--tcn-crit: #FF6B6B;
+	--tcn-muted: #8B98A0;
+
+	--tcn-radius-lg: 22px;
+	--tcn-radius-md: 16px;
+	--tcn-radius-sm: 12px;
+	--tcn-radius-pill: 999px;
+
+	--tcn-shadow: 0 20px 50px rgba(5, 8, 14, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+	--tcn-shadow-lift: 0 26px 60px rgba(5, 8, 14, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+	--tcn-motion: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+	--tcn-surface-solid: #171F27;
+
+	position: relative;
+	color-scheme: dark; /* tells the browser to render native popups (select dropdowns, etc.) with light-on-dark, not the OS default light-on-light */
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	color: var(--tcn-text);
+	line-height: 1.5;
+	border-radius: var(--tcn-radius-lg);
+	overflow: hidden;
+	padding: clamp(20px, 4vw, 44px);
+	background:
+		radial-gradient(680px 420px at 10% 0%, var(--tcn-blob-coral), transparent 60%),
+		radial-gradient(560px 460px at 92% 12%, var(--tcn-blob-teal), transparent 60%),
+		radial-gradient(760px 540px at 50% 105%, var(--tcn-blob-amber), transparent 55%),
+		var(--tcn-bg-1);
+	box-sizing: border-box;
+}
+.tcn-app *, .tcn-app *::before, .tcn-app *::after { box-sizing: inherit; }
+.tcn-app a { color: var(--tcn-text); }
+.tcn-app h1, .tcn-app h2, .tcn-app h3, .tcn-app p, .tcn-app ul, .tcn-app ol { margin: 0; padding: 0; }
+
+.tcn-app :focus-visible {
+	outline: 2px solid var(--tcn-accent-2);
+	outline-offset: 2px;
+	border-radius: 6px;
+}
+
+/* ---------- layout ---------- */
+.tcn-stack { display: flex; flex-direction: column; gap: 20px; }
+.tcn-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.tcn-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 16px;
+	align-items: start;
+}
+.tcn-builder-layout {
+	display: grid;
+	grid-template-columns: 1fr 340px;
+	gap: 24px;
+	align-items: start;
+}
+@media (max-width: 780px) {
+	.tcn-builder-layout { grid-template-columns: 1fr; }
+}
+.tcn-sticky { position: sticky; top: 20px; }
+
+.tcn-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }
+.tcn-title { font-size: clamp(20px, 3vw, 28px); font-weight: 700; letter-spacing: -0.01em; }
+.tcn-subtitle { color: var(--tcn-text-soft); font-size: 14px; margin-top: 4px; }
+.tcn-eyebrow { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); font-weight: 600; }
+
+/* ---------- glass surface ---------- */
+.tcn-glass {
+	background: var(--tcn-glass-bg);
+	-webkit-backdrop-filter: blur(var(--tcn-blur)) saturate(140%);
+	backdrop-filter: blur(var(--tcn-blur)) saturate(140%);
+	border: 1px solid var(--tcn-glass-border);
+	border-radius: var(--tcn-radius-lg);
+	box-shadow: var(--tcn-shadow);
+	transition: transform var(--tcn-motion), box-shadow var(--tcn-motion), border-color var(--tcn-motion);
+}
+.tcn-glass-pad { padding: 20px 22px; }
+
+/* Cards that are meant to be clicked get lift + glow; static containers (tables) don't */
+.tcn-card-interactive { cursor: pointer; }
+.tcn-card-interactive:hover, .tcn-card-interactive:focus-visible {
+	transform: translateY(-3px) scale(1.012);
+	box-shadow: var(--tcn-shadow-lift);
+	border-color: var(--tcn-glass-border-strong);
+}
+.tcn-card-selected {
+	border-color: rgba(240, 161, 90, 0.85);
+	box-shadow: 0 0 0 1px rgba(240, 161, 90, 0.5), var(--tcn-shadow);
+}
+
+/* A plain (non-blurred) container for tables/lists sitting inside a glass
+   page — deliberately NOT a second blur layer, per the design system's
+   "avoid glass-on-glass" rule. */
+.tcn-panel {
+	background: rgba(15, 20, 27, 0.55);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: var(--tcn-radius-lg);
+}
+
+/* ---------- placement cards ---------- */
+.tcn-placement-card { padding: 18px 18px 16px; }
+.tcn-placement-card .tcn-eyebrow { margin-bottom: 4px; }
+.tcn-placement-card .tcn-name { font-weight: 700; font-size: 15px; }
+.tcn-placement-card .tcn-meta { font-size: 12.5px; color: var(--tcn-text-soft); margin-top: 6px; line-height: 1.5; }
+.tcn-placement-card .tcn-price {
+	margin-top: 14px;
+	font-size: 22px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	background: var(--tcn-accent-grad);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+.tcn-placement-card .tcn-price small { font-size: 12px; font-weight: 500; color: var(--tcn-text-faint); -webkit-text-fill-color: var(--tcn-text-faint); }
+.tcn-placement-card .tcn-remaining { font-size: 11.5px; margin-top: 8px; color: var(--tcn-warn); }
+
+/* ---------- buttons ---------- */
+.tcn-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	font-size: 13.5px;
+	font-weight: 700;
+	padding: 11px 20px;
+	border-radius: var(--tcn-radius-pill);
+	border: none;
+	cursor: pointer;
+	transition: transform var(--tcn-motion), box-shadow var(--tcn-motion), opacity var(--tcn-motion);
+	font-family: inherit;
+}
+.tcn-btn-primary {
+	background: var(--tcn-accent-grad);
+	color: #201005;
+	box-shadow: 0 8px 22px rgba(240, 101, 74, 0.4);
+}
+.tcn-btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(240, 101, 74, 0.55); }
+.tcn-btn-ghost {
+	background: rgba(255, 255, 255, 0.08);
+	color: var(--tcn-text);
+	border: 1px solid var(--tcn-glass-border);
+}
+.tcn-btn-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.14); }
+.tcn-btn-danger { background: rgba(255, 107, 107, 0.16); color: #FFB3B3; border: 1px solid rgba(255, 107, 107, 0.4); }
+.tcn-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.tcn-btn-sm { padding: 7px 14px; font-size: 12.5px; }
+.tcn-btn-block { width: 100%; }
+
+/* ---------- forms ---------- */
+.tcn-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.tcn-label { font-size: 12.5px; font-weight: 600; color: var(--tcn-text-soft); }
+/* !important on color/background here is deliberate: this is our own
+   tightly-scoped .tcn-app namespace, defending it against page-builder
+   themes (Salient etc.) that apply broad, high-specificity input/select
+   rules of their own and would otherwise leave the text unreadable. */
+.tcn-input, .tcn-select, .tcn-textarea {
+	background: rgba(255, 255, 255, 0.08) !important;
+	border: 1px solid var(--tcn-glass-border);
+	border-radius: var(--tcn-radius-md);
+	color: var(--tcn-text) !important;
+	padding: 11px 14px;
+	font-size: 14px;
+	line-height: 1.4;
+	font-family: inherit;
+	width: 100%;
+	box-shadow: none;
+	transition: border-color var(--tcn-motion), background var(--tcn-motion);
+}
+.tcn-input::placeholder, .tcn-textarea::placeholder { color: var(--tcn-text-faint) !important; opacity: 1; }
+.tcn-input:focus, .tcn-select:focus, .tcn-textarea:focus {
+	outline: none;
+	border-color: var(--tcn-accent-2);
+	background: rgba(255, 255, 255, 0.12) !important;
+	color: var(--tcn-text) !important;
+}
+
+/* Browser-autofill styling (Chrome/Safari/Edge) otherwise forces a white
+   background with dark text after the user picks a saved value. */
+.tcn-input:-webkit-autofill,
+.tcn-input:-webkit-autofill:hover,
+.tcn-input:-webkit-autofill:focus {
+	-webkit-text-fill-color: var(--tcn-text);
+	-webkit-box-shadow: 0 0 0 1000px rgba(28, 36, 46, 0.95) inset;
+	caret-color: var(--tcn-text);
+	transition: background-color 9999s ease-in-out 0s;
+}
+
+/* Native <select> popups aren't reachable via backdrop-filter/our theme —
+   color-scheme:dark (set on .tcn-app) handles most browsers, this is the
+   fallback for the ones that also honor color/background on <option>. */
+.tcn-select {
+	appearance: none;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	padding-right: 38px;
+	cursor: pointer;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23F6F8F9' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='5 8 10 13 15 8'/%3E%3C/svg%3E") !important;
+	background-repeat: no-repeat !important;
+	background-position: right 12px center !important;
+	background-size: 14px !important;
+}
+.tcn-select option {
+	background: var(--tcn-surface-solid);
+	color: var(--tcn-text);
+}
+.tcn-select:disabled { cursor: not-allowed; opacity: 0.6; }
+.tcn-hint { font-size: 12px; color: var(--tcn-text-faint); }
+.tcn-error { font-size: 12.5px; color: var(--tcn-crit); }
+.tcn-dropzone {
+	border: 1.5px dashed var(--tcn-glass-border);
+	border-radius: var(--tcn-radius-md);
+	padding: 22px;
+	text-align: center;
+	font-size: 13px;
+	color: var(--tcn-text-soft);
+	cursor: pointer;
+	transition: border-color var(--tcn-motion), background var(--tcn-motion);
+}
+.tcn-dropzone:hover, .tcn-dropzone.is-dragover { border-color: var(--tcn-accent-2); background: rgba(255, 255, 255, 0.06); }
+
+/* ---------- price summary ---------- */
+.tcn-summary-row {
+	display: flex;
+	justify-content: space-between;
+	font-size: 12.5px;
+	color: var(--tcn-text-soft);
+	padding: 8px 0;
+	border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
+}
+.tcn-summary-row:last-of-type { border-bottom: none; }
+.tcn-summary-row b { color: var(--tcn-text); font-variant-numeric: tabular-nums; }
+.tcn-summary-total { font-size: 17px; padding-top: 12px; margin-top: 4px; border-top: 1px solid rgba(255, 255, 255, 0.24); }
+
+/* ---------- stat cards ---------- */
+.tcn-stat { padding: 16px 18px; }
+.tcn-stat .tcn-num { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 6px; }
+.tcn-stat .tcn-cap { font-size: 11.5px; color: var(--tcn-text-faint); margin-top: 4px; }
+
+/* ---------- tabs ---------- */
+.tcn-tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid rgba(255,255,255,0.14); padding-bottom: 0; margin-bottom: 22px; }
+.tcn-tab {
+	background: none; border: none; color: var(--tcn-text-soft);
+	font-family: inherit; font-size: 13.5px; font-weight: 600;
+	padding: 10px 16px; cursor: pointer; border-radius: 10px 10px 0 0;
+	transition: color var(--tcn-motion), background var(--tcn-motion);
+	border-bottom: 2px solid transparent;
+}
+.tcn-tab:hover { color: var(--tcn-text); background: rgba(255,255,255,0.06); }
+.tcn-tab.is-active { color: var(--tcn-text); border-bottom-color: var(--tcn-accent-2); }
+a.tcn-tab { display: inline-block; text-decoration: none; } /* the login/register tabs are plain links, not JS-driven buttons */
+
+/* ---------- auth card (login / register) ---------- */
+.tcn-auth-card { max-width: 400px; margin: 32px auto; }
+
+/* ---------- table (plain, single blur layer parent) ---------- */
+.tcn-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.tcn-table th {
+	text-align: left; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase;
+	color: var(--tcn-text-faint); padding: 12px 16px; font-weight: 600;
+}
+.tcn-table td { padding: 13px 16px; border-top: 1px solid rgba(255, 255, 255, 0.09); vertical-align: middle; }
+.tcn-table tr:hover td { background: rgba(255, 255, 255, 0.03); }
+.tcn-table-empty { padding: 30px; text-align: center; color: var(--tcn-text-faint); font-size: 13.5px; }
+
+/* ---------- badges ---------- */
+.tcn-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; padding: 4px 10px; border-radius: var(--tcn-radius-pill); text-transform: uppercase; }
+.tcn-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.tcn-badge-active { background: rgba(53, 208, 160, 0.15); color: var(--tcn-ok); }
+.tcn-badge-draft { background: rgba(139, 152, 160, 0.18); color: var(--tcn-muted); }
+.tcn-badge-paused { background: rgba(245, 194, 68, 0.16); color: var(--tcn-warn); }
+.tcn-badge-expired { background: rgba(255, 107, 107, 0.15); color: var(--tcn-crit); }
+
+/* ---------- ad preview mockup ---------- */
+.tcn-preview-frame {
+	background: rgba(0,0,0,0.35);
+	border: 1px solid rgba(255,255,255,0.12);
+	border-radius: var(--tcn-radius-md);
+	padding: 18px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 140px;
+}
+.tcn-preview-frame img { max-width: 100%; max-height: 220px; border-radius: 6px; display: block; }
+.tcn-preview-placeholder { color: var(--tcn-text-faint); font-size: 12.5px; text-align: center; }
+
+/* ---------- notices / toasts ---------- */
+.tcn-notice { border-radius: var(--tcn-radius-md); padding: 12px 16px; font-size: 13.5px; margin-bottom: 16px; border: 1px solid; }
+.tcn-notice-error { background: rgba(255, 107, 107, 0.12); border-color: rgba(255, 107, 107, 0.35); color: #FFC9C9; }
+.tcn-notice-success { background: rgba(53, 208, 160, 0.12); border-color: rgba(53, 208, 160, 0.35); color: #B9F5E1; }
+.tcn-notice-info { background: rgba(255,255,255,0.08); border-color: var(--tcn-glass-border); color: var(--tcn-text-soft); }
+
+.tcn-spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.3); border-top-color: var(--tcn-text); animation: tcn-spin 700ms linear infinite; display: inline-block; }
+@keyframes tcn-spin { to { transform: rotate(360deg); } }
+
+/* ---------- simple bar chart (no external chart library) ---------- */
+.tcn-chart { display: flex; align-items: flex-end; gap: 4px; height: 120px; padding-top: 10px; }
+.tcn-chart-bar { flex: 1; background: var(--tcn-accent-grad); border-radius: 4px 4px 0 0; min-height: 2px; transition: opacity var(--tcn-motion); }
+.tcn-chart-bar:hover { opacity: 0.8; }
+
+/* =========================================================
+   Accessibility fallbacks — required, not optional
+   ========================================================= */
+
+/* No backdrop-filter support: solid translucent surface instead of blur */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+	.tcn-glass { background: rgba(23, 31, 39, 0.94); }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+	.tcn-glass {
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+		background: var(--tcn-surface-solid);
+		border-color: rgba(255, 255, 255, 0.55);
+	}
+	.tcn-panel { background: #10161C; border-color: rgba(255,255,255,0.35); }
+	.tcn-input, .tcn-select, .tcn-textarea { background: #1B2530 !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tcn-app, .tcn-glass, .tcn-btn, .tcn-card-interactive, .tcn-chart-bar, .tcn-tab {
+		transition: none !important;
+		animation-duration: 0.01ms !important;
+	}
+	.tcn-card-interactive:hover { transform: none; }
+}
+
+@media (max-width: 520px) {
+	.tcn-header { flex-direction: column; align-items: flex-start; }
+	.tcn-tabs { overflow-x: auto; flex-wrap: nowrap; }
+}
